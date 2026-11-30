@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
   },
   // Smaller images for phones: AVIF where supported (WebP otherwise); site art is served at
   // quality 55 (see art() in app/art.ts), which is plenty for paintings.
