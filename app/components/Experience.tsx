@@ -18,8 +18,11 @@ import Narration from "./Narration";
 import Marathon from "./Marathon";
 import ClickSpark from "./ClickSpark";
 import Soundtrack from "./Soundtrack";
+import { useOffscreenLoops } from "./offscreen";
 
 export default function Experience() {
+  useOffscreenLoops();
+
   useEffect(() => {
     history.scrollRestoration = "manual";
     // Phones scroll natively off the main thread, so a pinned section slides past its pin point and
