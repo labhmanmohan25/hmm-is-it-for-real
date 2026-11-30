@@ -118,6 +118,7 @@ export const ours: Day = {
     { name: "Apeejay School, Nerul", q: "Apeejay School Nerul", kind: "us", lat: 19.0382, lng: 73.0133, tip: "Manmohan's school." },
     { name: "Nityanand Vada Pav", q: "Nityanand Vada Pav", kind: "eat", tip: "Best vada pav we've ever had. #1, not up for debate." },
     { name: "Aaram Vada Pav", q: "Aaram Vada Pav CSMT", kind: "eat", lat: 18.9405, lng: 72.8347, tip: "Vada pav #2. Opposite CSMT." },
+    { name: "Krishna Juice Center, Chembur", q: "Krishna Juice Center Chembur", kind: "eat", tip: "The best juice centre in Mumbai. We've done the research, glass by glass." },
     { name: "Jimi's Burger, Vashi", q: "Jimis Burger Vashi", kind: "eat", lat: 19.0743, lng: 73.0014, tip: "Our burger place. Go hungry." },
     { name: "Basque by Breve", q: "Basque by Breve Bandra", kind: "eat", lat: 19.0646, lng: 72.8296, tip: "Burnt Basque cheesecake. Get your own slice." },
     { name: "Focaccia Raja", q: "Focaccia Raja Mumbai", kind: "eat", tip: "Focaccia, the royal way." },
