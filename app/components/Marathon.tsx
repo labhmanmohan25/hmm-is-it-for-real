@@ -62,7 +62,6 @@ export default function Marathon() {
 
       // Disco floor keeps moving on its own once it's lit
       gsap.to(".mr-rays", { rotate: 360, duration: 18, repeat: -1, ease: "none" });
-      gsap.to(".mr-disco", { "--hue": 360, duration: 4, repeat: -1, ease: "none" });
       gsap.utils.toArray<HTMLElement>(".mr-dancer img").forEach((el, i) => {
         gsap.to(el, {
           y: () => -gsap.utils.random(14, 40),

@@ -26,6 +26,7 @@ export function useOffscreenLoops() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const { target, isIntersecting } of entries) {
+          target.toggleAttribute("data-offscreen", !isIntersecting);
           if (isIntersecting) {
             paused.get(target)?.forEach((a) => a.resume());
             paused.delete(target);
@@ -48,7 +49,10 @@ export function useOffscreenLoops() {
 
     return () => {
       io.disconnect();
-      paused.forEach((loops) => loops.forEach((a) => a.resume()));
+      paused.forEach((loops, el) => {
+        el.removeAttribute("data-offscreen");
+        loops.forEach((a) => a.resume());
+      });
     };
   }, []);
 }

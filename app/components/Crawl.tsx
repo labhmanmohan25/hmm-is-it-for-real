@@ -17,6 +17,9 @@ const STARS = Array.from({ length: 160 }, (_, i) => ({
   s: 1 + Math.floor(rand(i + 901) * 3),
 }));
 
+// Stars twinkle in a handful of interleaved groups (one opacity tween each, not one per star)
+const STAR_GROUPS = 5;
+
 export default function Crawl() {
   const root = useRef<HTMLElement>(null);
   const text = useRef<HTMLDivElement>(null);
@@ -78,15 +81,16 @@ export default function Crawl() {
         .to(".oc-fx", { autoAlpha: 1, duration: 0.2 }, END + 0.1)
         .to({}, { duration: 0.01 }, TOTAL - 0.01);
 
-      // stars twinkle on their own
-      gsap.utils.toArray<HTMLElement>(".oc-star").forEach((el) =>
+      // stars twinkle on their own, group by group, each on a shifting rhythm
+      gsap.utils.toArray<HTMLElement>(".oc-stars-g").forEach((el) =>
         gsap.to(el, {
-          opacity: () => gsap.utils.random(0.15, 0.6),
-          duration: () => gsap.utils.random(0.6, 2.2),
+          opacity: () => gsap.utils.random(0.15, 0.55),
+          duration: () => gsap.utils.random(0.8, 2.2),
           repeat: -1,
           yoyo: true,
+          repeatRefresh: true,
           ease: "sine.inOut",
-          delay: gsap.utils.random(0, 2),
+          delay: gsap.utils.random(0, 1.5),
         }),
       );
     },
@@ -96,8 +100,12 @@ export default function Crawl() {
   return (
     <section className="oc" ref={root} aria-label="Chapter 1: how it started, at IIT (ISM) Dhanbad">
       <div className="oc-stars" aria-hidden>
-        {STARS.map((st, i) => (
-          <i className="oc-star" key={i} style={{ left: `${st.x}%`, top: `${st.y}%`, "--s": `${st.s}px` } as React.CSSProperties} />
+        {Array.from({ length: STAR_GROUPS }, (_, g) => (
+          <div className="oc-stars-g" key={g}>
+            {STARS.filter((_, i) => i % STAR_GROUPS === g).map((st, i) => (
+              <i className="oc-star" key={i} style={{ left: `${st.x}%`, top: `${st.y}%`, "--s": `${st.s}px` } as React.CSSProperties} />
+            ))}
+          </div>
         ))}
       </div>
 

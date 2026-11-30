@@ -374,10 +374,15 @@ body {
   background: radial-gradient(ellipse at 50% 120%, rgba(60, 20, 90, 0.35), transparent 60%), var(--sky);
   isolation: isolate;
 }
-.oc-stars {
+.oc-stars,
+.oc-stars-g {
   position: absolute;
   inset: -10% 0;
   z-index: 0;
+}
+/* stars twinkle as a few interleaved groups: one opacity change per group, not per star */
+.oc-stars-g {
+  inset: 0;
 }
 .oc-star {
   position: absolute;
@@ -543,17 +548,48 @@ body {
   background: repeating-conic-gradient(from 0deg, #1b1214 0 6deg, #241619 6deg 12deg);
 }
 .mr-disco {
-  --hue: 0;
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   opacity: 0;
   visibility: hidden;
+}
+/* Disco light: static gradients on their own layers, spun and hue-cycled by the compositor
+   (animating a colour variable here repainted the whole screen and restyled the fireworks every frame) */
+.mr-disco::before,
+.mr-disco::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.mr-disco::before {
+  left: 50%;
+  top: 50%;
+  width: 220vmax;
+  height: 220vmax;
+  margin: -110vmax 0 0 -110vmax;
+  background: repeating-conic-gradient(from 0deg, #ff2e88 0 10deg, #7b2cbf 10deg 20deg);
+  animation: mr-disco-spin 4s linear infinite;
+}
+.mr-disco::after {
+  inset: 0;
   background:
-    radial-gradient(circle at 20% 30%, hsl(calc(var(--hue) * 1deg) 100% 60% / 0.55), transparent 40%),
-    radial-gradient(circle at 80% 25%, hsl(calc((var(--hue) + 120) * 1deg) 100% 60% / 0.55), transparent 40%),
-    radial-gradient(circle at 50% 85%, hsl(calc((var(--hue) + 240) * 1deg) 100% 60% / 0.5), transparent 45%),
-    repeating-conic-gradient(from calc(var(--hue) * 1deg), #ff2e88 0 10deg, #7b2cbf 10deg 20deg);
+    radial-gradient(circle at 20% 30%, hsl(0deg 100% 60% / 0.55), transparent 40%),
+    radial-gradient(circle at 80% 25%, hsl(120deg 100% 60% / 0.55), transparent 40%),
+    radial-gradient(circle at 50% 85%, hsl(240deg 100% 60% / 0.5), transparent 45%);
+  animation: mr-disco-hue 4s linear infinite;
+}
+@keyframes mr-disco-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mr-disco-hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
 }
 .mr-fireworks {
   position: absolute;
@@ -3963,12 +3999,25 @@ body {
 .snd.on .snd-btn {
   background: var(--lime);
 }
-.snd.hint .snd-btn {
+/* "tap me" ring: a separate layer scaled/faded by the compositor (animating box-shadow repainted
+   the button every frame on every screen of the site) */
+.snd-btn {
+  position: relative;
+}
+.snd.hint .snd-btn::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 10px solid rgba(255, 46, 136, 0.35);
+  pointer-events: none;
+  opacity: 0;
   animation: snd-pulse 1.4s ease-in-out infinite;
 }
 @keyframes snd-pulse {
   50% {
-    box-shadow: 3px 3px 0 var(--ink), 0 0 0 10px rgba(255, 46, 136, 0.35);
+    opacity: 1;
+    transform: scale(1.25);
   }
 }
 .snd-now {
@@ -4074,4 +4123,11 @@ body {
   .snd-arrow {
     animation: none;
   }
+}
+
+/* Sections out of view (see app/components/offscreen.ts) pause their CSS loops too */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }
