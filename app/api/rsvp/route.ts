@@ -31,7 +31,12 @@ export async function POST(request: Request) {
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data, name: data.name.trim(), secret }),
+      // Explicit list: every form field must be named here AND in scripts/rsvp/Code.gs FIELDS.
+      // scripts/rsvp/test.mjs fails if Rsvp.tsx sends a key that is not forwarded or not mapped.
+      body: JSON.stringify({
+        name: data.name.trim(), guests: data.guests, side: data.side, events: data.events, food: data.food,
+        stay: data.stay, dance: data.dance, note: data.note, submissionId: data.submissionId, secret,
+      }),
       signal: AbortSignal.timeout(25000),
       cache: "no-store",
     });

@@ -1,5 +1,21 @@
 # RSVP integration
 
+## Rule: website form and Google Sheet must never drift
+
+Any change to the RSVP form (`app/components/Rsvp.tsx`) is not finished until the live Google Sheet stores it. In the same change:
+
+1. Forward the new key in `app/api/rsvp/route.ts` (explicit list; unknown browser keys are dropped).
+2. Add it to `FIELDS` in `scripts/rsvp/Code.gs` and bump `SCRIPT_VERSION`.
+3. `node scripts/rsvp/test.mjs`: fails if the form sends a key the route doesn't forward or `FIELDS` doesn't map.
+4. Push Code.gs to Google: paste into the Apps Script project, run `setup`, Deploy → Manage deployments → edit → **New version**. The `/exec` URL stays the same.
+5. `node scripts/rsvp/check-live.mjs`: fails if the live script version differs from the repo, or if any column comes back empty. Its self-test row is deleted automatically.
+6. Never leave test rows in the Sheet. Test names must start with `INTEGRATION TEST`; run `deleteTestResponses` in the Apps Script editor to remove them from both the Form and the Sheet.
+
+Safety net: if the script isn't redeployed, a key the route forwards but live `FIELDS` doesn't know is still saved in a column named after the key.
+
+Incident (1 Dec 2026): the dance question shipped on 26 Nov but Google kept running script Version 1, so 9 guests' dance answers were silently dropped. Fixed in script v2/v3.
+
+
 The existing website form submits to `POST /api/rsvp`. The server validates the payload and forwards it to a Google Apps Script web app. The script saves a native Google Form response and returns its receipt. The Form is linked to a private Google Sheet. Repeated requests with the same submission ID return the original receipt.
 
 ## Google setup

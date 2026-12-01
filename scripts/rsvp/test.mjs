@@ -31,5 +31,22 @@ function request(body, origin='http://localhost:3000') { return new Request('htt
  assert.equal((await POST(request(data))).status,502);
  global.fetch = async ()=>{throw new Error('network failure')};
  assert.equal((await POST(request(data))).status,502);
- console.log('Passed 12 RSVP API checks: validation, origin, configuration, saving, rejection and network failure.');
+ // Drift guard: every key the website form sends must be mapped to a Sheet column in Code.gs.
+ const form = fs.readFileSync('app/components/Rsvp.tsx','utf8');
+ let body = form.match(/body: JSON\.stringify\(\{([\s\S]*?)\}\),/)[1];
+ while (/\([^()]*\)/.test(body)) body = body.replace(/\([^()]*\)/g,'');
+ const sent = body.split(',').map(s=>s.trim().match(/^(\w+)/)?.[1]).filter(Boolean)
+   .flatMap(k=>k==='food'?wedding.meals.map(m=>`food.${m.key}`):[k]);
+ const gs = fs.readFileSync('scripts/rsvp/Code.gs','utf8');
+ const mapped = [...gs.matchAll(/^\s+'?([\w.]+)'?: \['/gm)].map(m=>m[1]);
+ const unmapped = sent.filter(k=>!mapped.includes(k));
+ let forwarded;
+ global.fetch = async (url,options)=>{forwarded=JSON.parse(options.body); return Response.json({ok:true,receipt:'r'});};
+ await POST(request({...data,injected:'x',action:'selftest'}));
+ const flat = Object.entries(forwarded).flatMap(([k,v])=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).map(s=>`${k}.${s}`):[k]).filter(k=>k!=='secret');
+ assert.deepEqual(sent.filter(k=>!flat.includes(k)),[],'app/api/rsvp/route.ts does not forward every key Rsvp.tsx sends.');
+ assert.ok(!('injected' in forwarded) && !('action' in forwarded),'route.ts must not forward unknown keys from the browser.');
+ assert.deepEqual(unmapped,[],`Rsvp.tsx sends ${unmapped.join(', ')} but scripts/rsvp/Code.gs FIELDS has no column for it. Add it, bump SCRIPT_VERSION, redeploy, run check-live.mjs.`);
+ assert.ok(sent.length >= 10, `Parsed only ${sent.length} payload keys from Rsvp.tsx; update this parser.`);
+ console.log(`Passed 14 RSVP checks: validation, origin, configuration, saving, rejection, network failure, unknown keys dropped, and all ${sent.length} form fields forwarded and mapped to Sheet columns.`);
 })().catch(e=>{console.error(e); process.exitCode=1});
