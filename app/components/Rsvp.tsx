@@ -313,7 +313,9 @@ export default function Rsvp() {
             {wedding.events.map((e) => (
               <label key={e.name}>
                 <input type="checkbox" name="events" value={e.name} defaultChecked />
-                <span>{e.name}</span>
+                <span>
+                  {e.name} <small>· {e.rsvpWhen}</small>
+                </span>
               </label>
             ))}
           </fieldset>
@@ -338,7 +340,7 @@ export default function Rsvp() {
 
           <fieldset className="rs-stay">
             <legend>Where will you be staying?</legend>
-            <p>Our Friends Only bungalow is booked for the nights of 17 &amp; 18 January 2027 — check-in 17 January, checkout 19 January.</p>
+            <p>Friends Only bungalow · Check-in Sun 17 Jan, 12 PM · Check-out Tue 19 Jan, 11 AM</p>
             <label>
               <input type="radio" name="stay" value="own" required />
               <span>I’ll book my own stay</span>
@@ -350,7 +352,7 @@ export default function Rsvp() {
           </fieldset>
 
           <fieldset className="rs-dance">
-            <legend>Stage pe dance? · 18 Jan, right after the varmala</legend>
+            <legend>Stage pe dance? · Mon 18 Jan, ~8 PM, right after the varmala</legend>
             <p className="rs-dance-rule">
               The moment the garlands are exchanged, the stage turns into a dance floor. Bring a routine, or our
               volunteer committee will &ldquo;volunteer&rdquo; you, live, to a song of the aunties&apos; choosing.{" "}

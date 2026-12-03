@@ -63,13 +63,13 @@ export const wedding = {
       label: "Stay",
       name: "Atithi Stays",
       area: "Panvel",
-      when: "Check-in 17 Jan · Check-out 19 Jan",
+      when: "Check-in 17 Jan, 12 PM · Check-out 19 Jan, 11 AM",
       address: "Panvel, Navi Mumbai",
       note: "The full bungalow is booked for you. Just bring yourself (and your dancing shoes).",
       q: "Aatithi Stay, Panvel",
       mapUrl: "https://share.google/w1J12HBqjlG1oHEx0",
-      // calendar entry: all-day from check-in to check-out (end is inclusive)
-      cal: { title: "Check-in at Atithi Stays, Panvel", allDay: true, start: "2027-01-17", end: "2027-01-19" },
+      // calendar entry: from check-in to check-out
+      cal: { title: "Stay at Atithi Stays, Panvel", allDay: false, start: "2027-01-17T12:00:00+05:30", end: "2027-01-19T11:00:00+05:30" },
       photo: null as string | null,
       color: "peacock",
       tip: null as string | null,
@@ -109,12 +109,14 @@ export const wedding = {
   rsvpWhatsApp: "919999999999",
   // RSVP asks veg / non-veg separately for each day
   meals: [
-    { key: "day1", label: "17 Jan · Haldi & Mehendi" },
-    { key: "day2", label: "18 Jan · Shaadi" },
+    { key: "day1", label: "Sun 17 Jan · Haldi & Mehendi lunch" },
+    { key: "day2", label: "Mon 18 Jan · Shaadi evening" },
   ],
   events: [
     {
       name: "Haldi",
+      // short date + time shown next to the checkbox in the RSVP form
+      rsvpWhen: "Sun 17 Jan · 11 AM",
       native: "हल्दी",
       tag: "Day 1",
       date: "17 Jan",
@@ -126,6 +128,8 @@ export const wedding = {
     },
     {
       name: "Mehendi",
+      // short date + time shown next to the checkbox in the RSVP form
+      rsvpWhen: "Sun 17 Jan · after lunch, till 5 PM",
       native: "मेहँदी",
       tag: "Day 1",
       date: "17 Jan",
@@ -137,6 +141,8 @@ export const wedding = {
     },
     {
       name: "Baraat",
+      // short date + time shown next to the checkbox in the RSVP form
+      rsvpWhen: "Mon 18 Jan · 6 PM sharp",
       native: "बरियाती",
       tag: "Day 2",
       date: "18 Jan",
@@ -148,6 +154,8 @@ export const wedding = {
     },
     {
       name: "Jaimala & Reception",
+      // short date + time shown next to the checkbox in the RSVP form
+      rsvpWhen: "Mon 18 Jan · 8 PM",
       native: "जयमाला",
       tag: "Day 2",
       date: "18 Jan",
@@ -159,10 +167,12 @@ export const wedding = {
     },
     {
       name: "Vivah · Sindoor Daan",
+      // short date + time shown next to the checkbox in the RSVP form
+      rsvpWhen: "Tue 19 Jan · 3 AM (night of the 18th)",
       native: "विवाह",
       tag: "Day 2",
       date: "Night of 18 Jan",
-      time: "3:00 AM",
+      time: "3:00 AM (technically 19 Jan!)",
       place: "CIDCO Auditorium, Vashi",
       blurb: "Seven pheras and one sindoor under the late-night stars. Two families tied into a single knot.",
       art: "ev-vivah",

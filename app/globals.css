@@ -1420,6 +1420,10 @@ body {
   letter-spacing: 0;
   text-transform: none;
 }
+.rs-form .rs-events label > span small {
+  font-size: 12px;
+  opacity: 0.7;
+}
 .rs-note {
   grid-column: 1 / -1;
 }
