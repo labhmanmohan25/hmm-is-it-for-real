@@ -1,5 +1,11 @@
 import { wedding } from "../../wedding";
 
+const isTravelDate = (v: unknown) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= "2026-12-15" && v <= "2027-02-15";
+function travelDatesOk(arrive: unknown, leave: unknown) {
+  if ((arrive === undefined || arrive === "") && (leave === undefined || leave === "")) return true;
+  return isTravelDate(arrive) && isTravelDate(leave) && (leave as string) >= (arrive as string);
+}
+
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) {
@@ -21,6 +27,8 @@ export async function POST(request: Request) {
     && wedding.meals.every((meal) => ["Veg", "Non-veg"].includes(data.food?.[meal.key]))
     && ["own", "friends-bungalow"].includes(data.stay)
     && ["yes", "no"].includes(data.dance)
+    // Travel dates are optional here so older app versions keep working; the forms require them.
+    && travelDatesOk(data.arrive, data.leave)
     && typeof data.note === "string" && data.note.length <= 2000
     && typeof data.submissionId === "string" && /^[a-f0-9-]{36}$/.test(data.submissionId);
   if (!valid) return Response.json({ error: "Please enter your name, 1–20 guests, select at least one event, choose your stay, and answer the dance question." }, { status: 400 });
@@ -35,7 +43,7 @@ export async function POST(request: Request) {
       // scripts/rsvp/test.mjs fails if Rsvp.tsx sends a key that is not forwarded or not mapped.
       body: JSON.stringify({
         name: data.name.trim(), guests: data.guests, side: data.side, events: data.events, food: data.food,
-        stay: data.stay, dance: data.dance, note: data.note, submissionId: data.submissionId, secret,
+        stay: data.stay, arrive: data.arrive || "", leave: data.leave || "", dance: data.dance, note: data.note, submissionId: data.submissionId, secret,
       }),
       signal: AbortSignal.timeout(25000),
       cache: "no-store",

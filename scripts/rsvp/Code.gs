@@ -9,7 +9,7 @@
 //      field fails to reach the Sheet, and leaves no rows behind.
 // `node scripts/rsvp/test.mjs` fails if the form sends a key that FIELDS does not cover.
 // Safety net: an unknown key is still saved, in a column named after the key.
-const SCRIPT_VERSION = 3;
+const SCRIPT_VERSION = 4;
 
 // Payload key → [Sheet column title, formatter]. Order is the column order for new Forms.
 const FIELDS = {
@@ -22,8 +22,18 @@ const FIELDS = {
   note: ['Note', function(v) { return v; }],
   submissionId: ['Submission ID', function(v) { return v; }],
   stay: ['Stay', function(v) { return v === 'own' ? 'Booking own stay' : 'Friends Only bungalow — check-in 17 Jan 2027, checkout 19 Jan 2027'; }],
-  dance: ['Stage dance (18 Jan, after varmala)', function(v) { return v === 'yes' ? 'Yes — preparing a dance' : 'No — shy'; }]
+  dance: ['Stage dance (18 Jan, after varmala)', function(v) { return v === 'yes' ? 'Yes — preparing a dance' : 'No — shy'; }],
+  // Travel dates (v4). Written as "Sun 17 Jan 2027 (2027-01-17)" so Sheets never re-reads them as a date
+  // in some other locale; the wedding app reads the ISO part in brackets.
+  arrive: ['Arriving', travelDate],
+  leave: ['Leaving', travelDate]
 };
+function travelDate(v) {
+  if (!v) return 'Not given';
+  const d = new Date(v + 'T12:00:00Z');
+  return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' +
+    ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' (' + v + ')';
+}
 const IGNORED_KEYS = ['secret', 'action'];
 const TEST_NAME_PREFIX = 'INTEGRATION TEST';
 

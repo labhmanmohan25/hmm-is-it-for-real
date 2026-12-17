@@ -29,7 +29,7 @@ assert.equal(live.version, repoVersion,
 const payload = {
   action: 'selftest', secret: env.RSVP_SCRIPT_SECRET,
   name: 'INTEGRATION TEST — self-test', guests: 2, side: 'science', events: ['Haldi', 'Mehendi'],
-  food: { day1: 'Veg', day2: 'Non-veg' }, stay: 'friends-bungalow', dance: 'yes',
+  food: { day1: 'Veg', day2: 'Non-veg' }, stay: 'friends-bungalow', arrive: '2027-01-16', leave: '2027-01-19', dance: 'yes',
   note: 'self-test', submissionId: crypto.randomUUID(),
 };
 const result = await (await fetch(env.RSVP_SCRIPT_URL, {

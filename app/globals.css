@@ -4135,3 +4135,8 @@ body {
 [data-offscreen] *::after {
   animation-play-state: paused !important;
 }
+
+/* Travel dates: two date fields side by side. */
+.rs-form .rs-dates p { margin: 0 0 14px; line-height: 1.6; }
+.rs-form .rs-dates-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rs-form .rs-dates-row input { width: 100%; min-width: 0; }

@@ -9,7 +9,7 @@ function load(path, resolve) {
 }
 const wedding = load('app/wedding.ts', () => { throw new Error('Unexpected import'); }).wedding;
 const {POST} = load('app/api/rsvp/route.ts',()=>({wedding}));
-const data = {name:'Integration test',guests:2,side:'bride',stay:'friends-bungalow',dance:'no',events:[wedding.events[0].name],food:{day1:'Veg',day2:'Non-veg'},note:'Test only',submissionId:'12345678-1234-1234-1234-123456789012'};
+const data = {name:'Integration test',guests:2,side:'bride',stay:'friends-bungalow',arrive:'2027-01-16',leave:'2027-01-19',dance:'no',events:[wedding.events[0].name],food:{day1:'Veg',day2:'Non-veg'},note:'Test only',submissionId:'12345678-1234-1234-1234-123456789012'};
 function request(body, origin='http://localhost:3000') { return new Request('http://localhost:3000/api/rsvp',{method:'POST',headers:{origin},body:JSON.stringify(body)}); }
 (async()=>{
  assert.equal((await POST(request(data,'https://example.com'))).status,403);
@@ -20,13 +20,18 @@ function request(body, origin='http://localhost:3000') { return new Request('htt
  assert.equal((await POST(request({...data,stay:undefined}))).status,400);
  assert.equal((await POST(request({...data,stay:'invalid'}))).status,400);
  assert.equal((await POST(request({...data,dance:undefined}))).status,400);
+ assert.equal((await POST(request({...data,arrive:'2027-01-20',leave:'2027-01-18'}))).status,400);
+ assert.equal((await POST(request({...data,arrive:'17/01/2027'}))).status,400);
+ assert.equal((await POST(request({...data,leave:undefined}))).status,400);
  assert.equal((await POST(request({...data,side:'science'}))).status !== 400, true);
  delete process.env.RSVP_SCRIPT_URL; delete process.env.RSVP_SCRIPT_SECRET;
  assert.equal((await POST(request(data))).status,503);
  process.env.RSVP_SCRIPT_URL='https://script.google.com/example'; process.env.RSVP_SCRIPT_SECRET='test-secret';
- global.fetch = async (url,options)=>{const payload=JSON.parse(options.body); assert.equal(payload.secret,'test-secret'); assert.deepEqual(payload.events,data.events); assert.ok(['own','friends-bungalow'].includes(payload.stay)); return Response.json({ok:true,receipt:'receipt-1'});};
+ global.fetch = async (url,options)=>{const payload=JSON.parse(options.body); assert.equal(payload.secret,'test-secret'); assert.deepEqual(payload.events,data.events); assert.ok(['own','friends-bungalow'].includes(payload.stay)); assert.ok('arrive' in payload && 'leave' in payload); return Response.json({ok:true,receipt:'receipt-1'});};
  assert.deepEqual(await (await POST(request(data))).json(),{ok:true,receipt:'receipt-1'});
  assert.equal((await POST(request({...data,stay:'own'}))).status,200);
+ // Older app versions send no travel dates: still accepted.
+ assert.equal((await POST(request({...data,arrive:undefined,leave:undefined}))).status,200);
  global.fetch = async ()=>Response.json({ok:false});
  assert.equal((await POST(request(data))).status,502);
  global.fetch = async ()=>{throw new Error('network failure')};

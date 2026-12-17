@@ -63,7 +63,7 @@ export default function Rsvp() {
   const [sciSpot, setSciSpot] = useState<Spot | null>(null);
   const [food, setFood] = useState<Record<string, "Veg" | "Non-veg">>({});
   // everything is mandatory: native fields are checked on every change, button picks via state
-  const [fieldGaps, setFieldGaps] = useState<string[]>(["name", "stay"]);
+  const [fieldGaps, setFieldGaps] = useState<string[]>(["name", "stay", "travel dates"]);
 
   const [status, setStatus] = useState<"idle" | "sending" | "saved" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -120,6 +120,7 @@ export default function Rsvp() {
         !guests?.validity.valid && "how many",
         !f.getAll("events").length && "events",
         !f.get("stay") && "stay",
+        (!f.get("arrive") || !f.get("leave") || String(f.get("leave")) < String(f.get("arrive"))) && "travel dates",
       ].filter(Boolean) as string[],
     );
   };
@@ -130,6 +131,7 @@ export default function Rsvp() {
     fieldGaps.includes("events") && "events",
     wedding.meals.some((m) => !food[m.key]) && "food choice",
     fieldGaps.includes("stay") && "stay",
+    fieldGaps.includes("travel dates") && "travel dates",
     !dance && "dance question",
   ].filter(Boolean) as string[];
 
@@ -157,7 +159,8 @@ export default function Rsvp() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: f.get("name"), guests: Number(f.get("guests")), side,
-          events, food, stay: f.get("stay"), dance, note: f.get("note"), submissionId: submissionId.current }),
+          events, food, stay: f.get("stay"), arrive: f.get("arrive"), leave: f.get("leave"), dance, note: f.get("note"),
+          submissionId: submissionId.current }),
       });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.error || "Please try again.");
@@ -349,6 +352,21 @@ export default function Rsvp() {
               <input type="radio" name="stay" value="friends-bungalow" required />
               <span>I’ll join the Friends Only bungalow</span>
             </label>
+          </fieldset>
+
+          <fieldset className="rs-dates">
+            <legend>When are you in Mumbai?</legend>
+            <p>So others know who&apos;s around, and we can plan pickups. Shaadi days are Sun 17 &amp; Mon 18 Jan.</p>
+            <div className="rs-dates-row">
+              <label>
+                <span>Arriving</span>
+                <input name="arrive" type="date" min="2026-12-15" max="2027-02-15" defaultValue="2027-01-17" required />
+              </label>
+              <label>
+                <span>Leaving</span>
+                <input name="leave" type="date" min="2026-12-15" max="2027-02-15" defaultValue="2027-01-19" required />
+              </label>
+            </div>
           </fieldset>
 
           <fieldset className="rs-dance">
