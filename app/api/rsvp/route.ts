@@ -45,7 +45,8 @@ export async function POST(request: Request) {
         name: data.name.trim(), guests: data.guests, side: data.side, events: data.events, food: data.food,
         stay: data.stay, arrive: data.arrive || "", leave: data.leave || "", dance: data.dance, note: data.note, submissionId: data.submissionId, secret,
       }),
-      signal: AbortSignal.timeout(25000),
+      // Saving a Form response takes Google ~30 s at times; a shorter wait reported saved RSVPs as failed.
+      signal: AbortSignal.timeout(75000),
       cache: "no-store",
     });
     const result = await response.json();
