@@ -452,7 +452,7 @@ export default function Rsvp() {
           <div className="rs-app" id="app">
             <div className="rs-app-copy">
               <p className="rs-app-how">
-                <strong className="rs-app-hook truck">A different app: wedding camera, itinerary, who&apos;s coming and presents.</strong>
+                <strong className="rs-app-hook truck">A different app: wedding camera, itinerary, who&apos;s coming, music request and presents.</strong>
               </p>
               <a className="rs-app-cta truck" href={wedding.weddingApp} target="_blank" rel="noreferrer">
                 Download the app ↗
@@ -465,8 +465,8 @@ export default function Rsvp() {
         <a className="rs-app-phone" href={wedding.weddingApp} target="_blank" rel="noreferrer" aria-label="Download the wedding app">
           <Image
             className="rs-app-shot"
-            src="/art/wedding-app-home.png"
-            alt="Wedding app home screen with itinerary, photos, who's coming and presents"
+            src="/art/wedding-app-home-v2.png"
+            alt="Wedding app home screen with itinerary, photos, presents, who's coming and music"
             fill
             sizes="(max-width: 768px) 64vw, 292px"
             quality={75}
