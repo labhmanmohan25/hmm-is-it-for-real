@@ -107,6 +107,8 @@ export const wedding = {
   ],
   // WhatsApp number (with country code, digits only) that receives RSVPs
   rsvpWhatsApp: "919999999999",
+  // Wedding Cam PWA. In a browser this URL is the download page, with home-screen steps for each phone.
+  weddingApp: "https://apurva-manmohan-cam.vercel.app/",
   // RSVP asks veg / non-veg separately for each day
   meals: [
     { key: "day1", label: "Sun 17 Jan · Haldi & Mehendi lunch" },

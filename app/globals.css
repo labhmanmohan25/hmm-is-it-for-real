@@ -1444,14 +1444,6 @@ body {
   margin: 30px calc(clamp(20px, 5vw, 60px) * -1) 0;
   background: repeating-linear-gradient(-45deg, var(--sindoor) 0 22px, #fff 22px 44px);
 }
-.rs-dipper {
-  margin: 0 calc(clamp(20px, 5vw, 60px) * -1);
-  padding: 10px;
-  font-size: 13px;
-  text-align: center;
-  color: var(--lime);
-  background: var(--ink);
-}
 
 /* ---------- footer ---------- */
 
@@ -4140,3 +4132,84 @@ body {
 .rs-form .rs-dates p { margin: 0 0 14px; line-height: 1.6; }
 .rs-form .rs-dates-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .rs-form .rs-dates-row input { width: 100%; min-width: 0; }
+
+/* Wedding Cam download inside the RSVP form, under Send. Copy on the left; a 2x half phone is tucked into the card bottom edge. */
+.rs-app {
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: end;
+  min-height: min(60vw, 248px);
+  margin-top: 10px;
+  padding: 22px min(68vw, 316px) 8px 0;
+  border-top: 3px dashed var(--ink);
+}
+.rs-app-copy {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  min-width: 0;
+}
+.rs-app-how {
+  margin: 0;
+}
+.rs-app-hook {
+  display: block;
+  font-size: clamp(16px, 2.2vw, 24px);
+  line-height: 1.25;
+  color: var(--alta);
+  text-align: left;
+}
+.rs-app-phone {
+  position: absolute;
+  right: clamp(14px, 3.5vw, 44px);
+  bottom: 0;
+  z-index: 3;
+  display: block;
+  width: min(64vw, 292px);
+  height: min(60vw, 248px);
+  overflow: hidden;
+  border: 6px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 36px 36px 0 0;
+  background: #f6f0e6;
+  box-shadow: 8px 0 0 var(--ink);
+}
+.rs-app-phone::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 1;
+  width: 38%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+.rs-app-shot {
+  object-fit: cover;
+  object-position: top center;
+}
+.rs-app-cta {
+  display: inline-block;
+  width: min(100%, 280px);
+  padding: 14px 16px;
+  font-size: clamp(14px, 2vw, 20px);
+  color: var(--lime);
+  background: var(--ink);
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  box-shadow: 6px 6px 0 var(--sindoor);
+}
+.rs-app-cta:hover {
+  color: var(--ink);
+  background: var(--lime);
+}
+@media (max-width: 640px) {
+  .rs-app {
+    min-height: 0;
+    padding: 22px 0 min(62vw, 256px);
+  }
+}
